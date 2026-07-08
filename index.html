@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Lanternhouse Services — Architects of Regulatory Clarity</title>
+<meta name="description" content="Lanternhouse Services helps business owners in Indonesia secure permits, licenses and legal foundations. Jakarta and Bali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FAF8F4; overflow-x: hidden; }
+  a { color: #1C1A17; text-decoration: none; }
+  a:hover { color: #A66A1E; }
+  @keyframes lsMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes lsFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+
+<div style="background: #FAF8F4; color: #1C1A17; font-family: 'Instrument Sans', sans-serif; min-height: 100vh;">
+  <dc-import name="Header" lang="{{ lang }}" active="" on-lang="{{ onLang }}" hint-size="100%,72px"></dc-import>
+
+  <!-- Hero -->
+  <section data-screen-label="Hero" style="max-width: 1200px; margin: 0 auto; padding: 110px 24px 90px; text-align: center; display: flex; flex-direction: column; align-items: center; animation: lsFadeUp .9s ease both;">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A66A1E; margin-bottom: 28px;">Jakarta · Bali · Indonesia</span>
+    <h1 style="margin: 0 0 28px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(44px, 7.2vw, 96px); line-height: 1.02; letter-spacing: -0.02em; max-width: 900px; text-wrap: balance;">{{ heroA }} <em style="color: #A66A1E;">{{ heroEm }}</em> {{ heroB }}</h1>
+    <p style="margin: 0 0 40px; font-size: 17px; line-height: 1.7; color: #6E675C; max-width: 520px; text-wrap: pretty;">{{ heroSub }}</p>
+    <div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;">
+      <a href="Contact.dc.html" style="background: #1C1A17; color: #FAF8F4; padding: 15px 30px; border-radius: 10px; font-size: 15px; font-weight: 600; transition: background .2s;" style-hover="background: #A66A1E; color: #FAF8F4;">{{ heroCta }}</a>
+      <a href="Services.dc.html" style="border: 1px solid #D8CFBC; color: #1C1A17; padding: 15px 30px; border-radius: 10px; font-size: 15px; font-weight: 600; transition: border-color .2s;" style-hover="border-color: #A66A1E; color: #A66A1E;">{{ heroCta2 }}</a>
+    </div>
+  </section>
+
+  <!-- Partners marquee -->
+  <section data-screen-label="Partners marquee" style="border-top: 1px solid #E9E2D4; border-bottom: 1px solid #E9E2D4; padding: 28px 0; overflow: hidden;">
+    <div style="text-align: center; margin-bottom: 18px;">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A9A093;">{{ partnersLabel }}</span>
+    </div>
+    <div style="display: flex; width: max-content; animation: lsMarquee 38s linear infinite;">
+      <sc-for list="{{ partnerLoop }}" as="p" hint-placeholder-count="10">
+        <span style="font-family: 'Newsreader', serif; font-size: 20px; color: #8A8172; white-space: nowrap; padding: 0 36px; border-right: 1px solid #E9E2D4;">{{ p.name }}</span>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Section 2: Build with the right regulations -->
+  <section data-screen-label="Right regulations" style="max-width: 1200px; margin: 0 auto; padding: 110px 24px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: center;">
+      <div style="max-width: 440px;">
+        <h2 style="margin: 0 0 22px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(32px, 4vw, 52px); line-height: 1.08; letter-spacing: -0.015em;">{{ s2Title }}</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #6E675C; text-wrap: pretty;">{{ s2Sub }}</p>
+      </div>
+      <div style="aspect-ratio: 1.618 / 1; border-radius: 18px; border: 1px solid #E0D8C7; background: repeating-linear-gradient(-45deg, #F3EFE6 0 14px, #EDE7DA 14px 28px); display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: monospace; font-size: 13px; color: #8A8172; background: #FAF8F4; border: 1px solid #E0D8C7; border-radius: 8px; padding: 8px 14px;">{{ imgPlaceholder }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Six clusters -->
+  <section data-screen-label="Service clusters" style="background: #F3EFE6; border-top: 1px solid #E9E2D4; border-bottom: 1px solid #E9E2D4;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 100px 24px;">
+      <div style="max-width: 740px; margin-bottom: 56px;">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A66A1E; display: block; margin-bottom: 18px;">{{ s3Label }}</span>
+        <h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance;">{{ s3Title }}</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+        <sc-for list="{{ boxes }}" as="box" hint-placeholder-count="6">
+          <a href="Services.dc.html" style="background: #FAF8F4; border: 1px solid #E9E2D4; border-radius: 14px; padding: 30px 28px; display: flex; flex-direction: column; gap: 12px; transition: border-color .25s, transform .25s;" style-hover="border-color: #A66A1E; transform: translateY(-3px); color: #1C1A17;">
+            <span style="font-family: 'Newsreader', serif; font-style: italic; font-size: 15px; color: #A66A1E;">{{ box.num }}</span>
+            <span style="font-size: 18px; font-weight: 600; color: #1C1A17;">{{ box.title }}</span>
+            <span style="font-size: 14.5px; line-height: 1.7; color: #6E675C;">{{ box.desc }}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: How we work -->
+  <section data-screen-label="How we work" style="max-width: 1200px; margin: 0 auto; padding: 110px 24px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: start;">
+      <div>
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A66A1E; display: block; margin-bottom: 18px;">{{ s4Label }}</span>
+        <h2 style="margin: 0 0 20px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance;">{{ s4Title }}</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.75; color: #6E675C; max-width: 400px;">{{ s4Sub }}</p>
+      </div>
+      <div style="display: flex; flex-direction: column;">
+        <sc-for list="{{ steps }}" as="step" hint-placeholder-count="4">
+          <div style="display: flex; gap: 24px; padding: 26px 0; border-bottom: 1px solid #E9E2D4;">
+            <span style="font-family: 'Newsreader', serif; font-style: italic; font-size: 26px; color: #A66A1E; flex-shrink: 0; width: 44px;">{{ step.num }}</span>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <span style="font-size: 17px; font-weight: 600;">{{ step.title }}</span>
+              <span style="font-size: 14.5px; line-height: 1.7; color: #6E675C;">{{ step.desc }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Testimonials -->
+  <section data-screen-label="Testimonials" style="background: #F3EFE6; border-top: 1px solid #E9E2D4; border-bottom: 1px solid #E9E2D4; padding: 100px 0; overflow: hidden;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 52px;">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A66A1E; display: block; margin-bottom: 18px;">{{ s5Label }}</span>
+      <h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -0.015em;">{{ s5Title }}</h2>
+    </div>
+    <div style="display: flex; width: max-content; gap: 18px; animation: lsMarquee 55s linear infinite; padding: 0 9px;">
+      <sc-for list="{{ testimonialLoop }}" as="tm" hint-placeholder-count="6">
+        <div style="width: 380px; background: #FAF8F4; border: 1px solid #E9E2D4; border-radius: 16px; padding: 32px 30px; display: flex; flex-direction: column; gap: 20px; white-space: normal;">
+          <span style="font-family: 'Newsreader', serif; font-size: 19px; color: #A9A093;">{{ tm.brand }}</span>
+          <p style="margin: 0; font-family: 'Newsreader', serif; font-size: 19px; line-height: 1.55; color: #1C1A17;">“{{ tm.quote }}”</p>
+          <div style="border-top: 1px solid #E9E2D4; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <div style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-size: 14px; font-weight: 600;">{{ tm.name }}</span>
+              <span style="font-size: 12px; color: #6E675C; letter-spacing: 0.06em; text-transform: uppercase;">{{ tm.title }}</span>
+            </div>
+            <a href="Insights.dc.html" style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #A66A1E; flex-shrink: 0;">{{ tm.cta }} →</a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Section 6: CTA band -->
+  <section data-screen-label="CTA band" style="max-width: 1200px; margin: 0 auto; padding: 110px 24px;">
+    <div style="background: #1C1A17; color: #FAF8F4; border-radius: 22px; padding: clamp(48px, 7vw, 84px) clamp(28px, 6vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center;">
+      <div>
+        <h2 style="margin: 0 0 18px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(30px, 3.8vw, 48px); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance;">{{ s6Title }}</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.75; color: #B8B0A2; max-width: 460px;">{{ s6Sub }}</p>
+      </div>
+      <div style="display: flex; justify-content: flex-end;">
+        <a href="Contact.dc.html" style="background: #FAF8F4; color: #1C1A17; padding: 16px 34px; border-radius: 10px; font-size: 15px; font-weight: 600; transition: background .2s;" style-hover="background: #A66A1E; color: #FAF8F4;">{{ s6Cta }}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section data-screen-label="FAQ" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 120px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: start;">
+      <div>
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A66A1E; display: block; margin-bottom: 18px;">FAQ</span>
+        <h2 style="margin: 0 0 20px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -0.015em;">{{ faqTitle }}</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #6E675C; max-width: 360px;">{{ faqSub }}</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="4">
+          <div style="border: 1px solid #E9E2D4; border-radius: 14px; background: #FFFDF9; overflow: hidden;">
+            <button onClick="{{ f.toggle }}" style="width: 100%; text-align: left; background: transparent; border: none; cursor: pointer; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: inherit; font-size: 16px; font-weight: 600; color: #1C1A17;">
+              <span>{{ f.q }}</span>
+              <span style="font-family: 'Newsreader', serif; font-size: 22px; color: #A66A1E; flex-shrink: 0; transition: transform .25s; transform: {{ f.rot }};">+</span>
+            </button>
+            <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; padding: 0 24px 22px; font-size: 15px; line-height: 1.75; color: #6E675C;">{{ f.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" lang="{{ lang }}" hint-size="100%,480px"></dc-import>
+</div>
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#FAF8F4"></rect><rect x="30" y="30" width="40" height="40" rx="8" fill="#1C1A17"></rect><text x="50" y="57" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#C98A3B">LS</text></svg>
+</template>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    lang: (typeof localStorage !== 'undefined' && localStorage.getItem('ls-lang')) || 'en',
+    faqOpen: null,
+  };
+
+  setLang = (lang) => {
+    try { localStorage.setItem('ls-lang', lang); } catch (e) {}
+    this.setState({ lang });
+  };
+
+  renderVals() {
+    const lang = this.state.lang;
+    const en = lang === 'en';
+
+    const partners = ['Kemenkumham', 'BKPM / OSS', 'Kemenaker', 'DJKI', 'BPOM', 'BPJPH Halal', 'Kementerian ESDM', 'Kemenkes', 'Komdigi', 'Kemenparekraf'];
+    const partnerLoop = [...partners, ...partners].map(name => ({ name }));
+
+    const boxes = (en ? [
+      ['Incorporation', 'PT or CV, we set up your legal entity properly from day one, so the foundation holds as you grow.'],
+      ['Operating Licenses', 'Sector approvals based on KBLI 2025, handled with real knowledge of how each authority actually works.'],
+      ['Intellectual Property', 'Patents, trademarks and copyright. We protect the assets that never appear on your balance sheet.'],
+      ['Labor', 'Work permits for foreign talent, company regulations and employment contracts that keep you compliant.'],
+      ['Legal Documentation', 'Contracts drafted and reviewed with care, so small clauses never become big disputes.'],
+      ['Operational Advice', 'Ongoing legal opinions, negotiation support and risk management as your business runs.'],
+    ] : [
+      ['Pendirian Badan Usaha', 'PT atau CV, kami dirikan badan hukum Anda dengan benar sejak hari pertama, agar fondasinya kuat saat bisnis tumbuh.'],
+      ['Izin Operasional', 'Persetujuan sektor berbasis KBLI 2025, ditangani dengan pemahaman nyata tentang cara kerja tiap otoritas.'],
+      ['Kekayaan Intelektual', 'Paten, merek dagang dan hak cipta. Kami lindungi aset yang tidak pernah muncul di neraca Anda.'],
+      ['Ketenagakerjaan', 'Izin kerja tenaga asing, peraturan perusahaan dan kontrak kerja yang menjaga kepatuhan Anda.'],
+      ['Dokumentasi Hukum', 'Kontrak disusun dan ditinjau dengan cermat, agar klausul kecil tidak berubah menjadi sengketa besar.'],
+      ['Nasihat Operasional', 'Pendapat hukum berkelanjutan, dukungan negosiasi dan manajemen risiko selama bisnis berjalan.'],
+    ]).map(([title, desc], i) => ({ title, desc, num: '0' + (i + 1) }));
+
+    const steps = (en ? [
+      ['Listening first', 'We sit down with you and talk about the company name, the industry you want to enter, and what you actually need.'],
+      ['Mapping the route', 'We check your plan against current regulations and tell you honestly what is required, how long, and how much.'],
+      ['Doing the work', 'Our team files, follows up and keeps you informed. You always know where your documents are.'],
+      ['Handing over the keys', 'Permits issued, entity ready. Your business can operate, and we stay reachable when questions come up.'],
+    ] : [
+      ['Mendengar lebih dulu', 'Kami duduk bersama Anda, membahas nama perusahaan, industri yang dituju, dan apa yang benar-benar Anda butuhkan.'],
+      ['Memetakan jalurnya', 'Kami periksa rencana Anda terhadap regulasi terkini, lalu sampaikan dengan jujur apa syaratnya, berapa lama, dan berapa biayanya.'],
+      ['Mengerjakan sampai tuntas', 'Tim kami mengurus, menindaklanjuti, dan terus memberi kabar. Anda selalu tahu posisi dokumen Anda.'],
+      ['Menyerahkan kuncinya', 'Izin terbit, badan usaha siap. Bisnis Anda bisa beroperasi, dan kami tetap mudah dihubungi bila ada pertanyaan.'],
+    ]).map(([title, desc], i) => ({ title, desc, num: '0' + (i + 1) }));
+
+    const testimonials = (en ? [
+      ['TechNova', 'Lanternhouse made our entry into Indonesia feel simple. Every step was explained before it happened.', 'Sarah Jenkins', 'CEO, TechNova Solutions', 'Read story'],
+      ['Kuliner Nusantara', 'Local regulations used to keep me up at night. Now I just cook, and they handle the rest.', 'Budi Santoso', 'Founder, Kuliner Nusantara', 'Read story'],
+      ['Apex Holdings', 'They did not just get our licenses. They built a legal foundation we still rely on today.', 'Michael Chen', 'Director, Apex Holdings', 'Read story'],
+    ] : [
+      ['TechNova', 'Lanternhouse membuat masuknya kami ke Indonesia terasa sederhana. Setiap langkah dijelaskan sebelum terjadi.', 'Sarah Jenkins', 'CEO, TechNova Solutions', 'Baca cerita'],
+      ['Kuliner Nusantara', 'Dulu regulasi lokal membuat saya sulit tidur. Sekarang saya cukup memasak, sisanya mereka yang urus.', 'Budi Santoso', 'Founder, Kuliner Nusantara', 'Baca cerita'],
+      ['Apex Holdings', 'Mereka bukan sekadar mengurus izin kami. Mereka membangun fondasi hukum yang masih kami andalkan sampai hari ini.', 'Michael Chen', 'Director, Apex Holdings', 'Baca cerita'],
+    ]).map(([brand, quote, name, title, cta]) => ({ brand, quote, name, title, cta }));
+    const testimonialLoop = [...testimonials, ...testimonials];
+
+    const faqData = en ? [
+      ['How long does it take to set up a PT?', 'For a standard PT, usually one to two weeks once your documents are complete. We will give you a clear timeline at the first consultation.'],
+      ['Do I need a local partner as a foreigner?', 'It depends on your KBLI sector. Many sectors allow full foreign ownership through a PT PMA, while some require local partnership. We will map this for your specific case.'],
+      ['What is an NIB and why does it matter?', 'The NIB is your Business Identification Number. It works as your basic operating license, import number and customs access. Every business in Indonesia needs one.'],
+      ['What happens after my permits are issued?', 'We stay with you. Quarterly LKPM reports, license renewals and new approvals as you expand are all part of what we handle.'],
+    ] : [
+      ['Berapa lama mendirikan PT?', 'Untuk PT standar, biasanya satu sampai dua minggu setelah dokumen lengkap. Kami berikan linimasa yang jelas sejak konsultasi pertama.'],
+      ['Apakah orang asing butuh mitra lokal?', 'Tergantung sektor KBLI Anda. Banyak sektor mengizinkan kepemilikan asing penuh lewat PT PMA, sebagian lainnya mensyaratkan kemitraan lokal. Kami petakan sesuai kasus Anda.'],
+      ['Apa itu NIB dan mengapa penting?', 'NIB adalah Nomor Induk Berusaha. Fungsinya sebagai izin operasional dasar, angka pengenal impor, dan akses kepabeanan. Setiap bisnis di Indonesia wajib memilikinya.'],
+      ['Apa yang terjadi setelah izin terbit?', 'Kami tetap mendampingi. Laporan LKPM triwulanan, perpanjangan izin, dan persetujuan baru saat Anda berekspansi termasuk yang kami tangani.'],
+    ];
+    const faqs = faqData.map(([q, a], i) => ({
+      q, a,
+      open: this.state.faqOpen === i,
+      rot: this.state.faqOpen === i ? 'rotate(45deg)' : 'rotate(0deg)',
+      toggle: () => this.setState(s => ({ faqOpen: s.faqOpen === i ? null : i })),
+    }));
+
+    return {
+      lang,
+      onLang: this.setLang,
+      heroA: en ? 'Architects of' : 'Arsitek',
+      heroEm: en ? 'regulatory' : 'kejelasan',
+      heroB: en ? 'clarity.' : 'regulasi.',
+      heroSub: en
+        ? 'Your permit is on hold, and your money is just sitting there. We make sure that never happens.'
+        : 'Izin Anda tertahan, dan uang Anda hanya mengendap. Kami memastikan hal itu tidak pernah terjadi.',
+      heroCta: en ? 'Book Now' : 'Jadwalkan Sekarang',
+      heroCta2: en ? 'Explore Services' : 'Lihat Layanan',
+      partnersLabel: en ? 'Working alongside' : 'Bekerja berdampingan dengan',
+      partnerLoop,
+      s2Title: en ? 'Build your business with the right regulations.' : 'Bangun bisnis Anda dengan regulasi yang tepat.',
+      s2Sub: en
+        ? 'Regulation is not a wall. It is a doorway, when you know which one to open. We spend our days inside these rules so you can spend yours building.'
+        : 'Regulasi bukan tembok. Ia adalah pintu, bila Anda tahu mana yang harus dibuka. Kami menghabiskan hari di dalam aturan ini agar Anda bisa fokus membangun.',
+      imgPlaceholder: en ? 'industry photo — drop yours here' : 'foto industri — letakkan milik Anda di sini',
+      s3Label: en ? 'What we cover' : 'Yang kami tangani',
+      s3Title: en
+        ? 'Here is how we will work with you, from the ground up until everything runs smoothly.'
+        : 'Beginilah cara kami bekerja bersama Anda, dari nol sampai semuanya berjalan lancar.',
+      boxes,
+      s4Label: en ? 'How we work' : 'Cara kami bekerja',
+      s4Title: en
+        ? 'No waiting for months without certainty.'
+        : 'Tanpa menunggu berbulan-bulan tanpa kepastian.',
+      s4Sub: en
+        ? 'Four honest stages. You will always know where things stand, and what happens next.'
+        : 'Empat tahap yang jujur. Anda selalu tahu posisi prosesnya, dan apa langkah berikutnya.',
+      steps,
+      s5Label: en ? 'Client stories' : 'Cerita klien',
+      s5Title: en ? 'Growth stories from teams like yours.' : 'Cerita pertumbuhan dari tim seperti Anda.',
+      testimonialLoop,
+      s6Title: en ? 'Ready to bring your business idea to life?' : 'Siap mewujudkan ide bisnis Anda?',
+      s6Sub: en
+        ? 'Tell us about your plan, and let us turn your vision into a real, licensed business.'
+        : 'Ceritakan rencana Anda, dan biarkan kami mengubah visi itu menjadi bisnis nyata yang berizin.',
+      s6Cta: en ? 'Book Now' : 'Jadwalkan Sekarang',
+      faqTitle: en ? 'Questions we hear often.' : 'Pertanyaan yang sering kami dengar.',
+      faqSub: en
+        ? 'Did not find your answer? Write to us, we reply like humans, not ticket machines.'
+        : 'Belum menemukan jawaban Anda? Tulis kepada kami, kami membalas seperti manusia, bukan mesin tiket.',
+      faqs,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  a { color: #1C1A17; text-decoration: none; }
+  a:hover { color: #A66A1E; }
+</style>
+</helmet>
+<footer style="background: #FAF8F4; border-top: 1px solid #E9E2D4; font-family: 'Instrument Sans', sans-serif; color: #1C1A17;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 48px;">
+
+    <div style="display: flex; flex-direction: column; gap: 20px; grid-column: span 1;">
+      <a href="Home.dc.html" style="display: flex; align-items: center; gap: 10px;">
+        <img src="assets/ls-logo.png" alt="Lanternhouse Services" style="width: 36px; height: 36px; object-fit: contain;">
+        <span style="font-size: 15px; font-weight: 700;">Lanternhouse<span style="font-weight: 400; color: #6E675C;"> Services</span></span>
+      </a>
+      <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #6E675C; max-width: 280px;">{{ tagline }}</p>
+      <div style="display: flex; gap: 10px; margin-top: 4px;">
+        <a href="https://www.linkedin.com/company/lifeatls/posts/?feedView=all" target="_blank" rel="noreferrer" aria-label="LinkedIn" style="width: 38px; height: 38px; border-radius: 50%; background: #1C1A17; color: #FAF8F4; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; letter-spacing: -0.02em; transition: background .2s;" style-hover="background: #A66A1E; color: #FAF8F4;">in</a>
+        <a href="https://www.instagram.com/lifeatls?igsh=d3Y2dDNibnl5YWtr" target="_blank" rel="noreferrer" aria-label="Instagram" style="width: 38px; height: 38px; border-radius: 50%; background: #1C1A17; display: flex; align-items: center; justify-content: center; transition: background .2s;" style-hover="background: #A66A1E;">
+        <span style="width: 15px; height: 15px; border: 1.8px solid #FAF8F4; border-radius: 5px; display: flex; align-items: center; justify-content: center;"><span style="width: 6px; height: 6px; border: 1.8px solid #FAF8F4; border-radius: 50%;"></span></span>
+        </a>
+        <a href="https://www.tiktok.com/@reinhart962?_r=1&_t=ZS-97WSxbktejv" target="_blank" rel="noreferrer" aria-label="TikTok" style="width: 38px; height: 38px; border-radius: 50%; background: #1C1A17; color: #FAF8F4; display: flex; align-items: center; justify-content: center; transition: background .2s;" style-hover="background: #A66A1E; color: #FAF8F4;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 15.68a6.34 6.34 0 0 0 6.27 6.36 6.34 6.34 0 0 0 6.25-6.36V7.93a8.36 8.36 0 0 0 3.1 1.09V5.63a5.53 5.53 0 0 1-1.03-.94z"></path></svg>
+        </a>
+        <a href="https://x.com/reinhart_28" target="_blank" rel="noreferrer" aria-label="X" style="width: 38px; height: 38px; border-radius: 50%; background: #1C1A17; color: #FAF8F4; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; transition: background .2s;" style-hover="background: #A66A1E; color: #FAF8F4;">X</a>
+        <a href="https://www.threads.com/@itsrainworld" target="_blank" rel="noreferrer" aria-label="Threads" style="width: 38px; height: 38px; border-radius: 50%; background: #1C1A17; color: #FAF8F4; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; transition: background .2s;" style-hover="background: #A66A1E; color: #FAF8F4;">@</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #A66A1E;">{{ servicesTitle }}</span>
+      <sc-for list="{{ serviceLinks }}" as="s" hint-placeholder-count="5">
+        <a href="Services.dc.html" style="font-size: 14px; color: #4A443A;">{{ s.label }}</a>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #A66A1E;">{{ companyTitle }}</span>
+      <sc-for list="{{ companyLinks }}" as="cl" hint-placeholder-count="4">
+        <a href="{{ cl.href }}" style="font-size: 14px; color: #4A443A;">{{ cl.label }}</a>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #A66A1E;">{{ officeTitle }}</span>
+      <a href="https://maps.google.com/maps?q=-6.209690880162753,106.8626727734635" target="_blank" rel="noreferrer" style="font-size: 14px; color: #4A443A; display: flex; align-items: center; gap: 8px;"><span>📍</span><span>Jakarta, Indonesia</span></a>
+      <a href="https://maps.google.com/maps?q=-8.661279962108534,115.21103002396109" target="_blank" rel="noreferrer" style="font-size: 14px; color: #4A443A; display: flex; align-items: center; gap: 8px;"><span>📍</span><span>Bali, Indonesia</span></a>
+      <a href="mailto:hallo.lanternhouse@outlook.com" style="font-size: 14px; color: #4A443A; display: flex; align-items: center; gap: 8px;"><span>✉️</span><span>hallo.lanternhouse@outlook.com</span></a>
+      <a href="https://calendly.com/hallo-lanternhouse" target="_blank" rel="noreferrer" style="font-size: 14px; color: #4A443A; display: flex; align-items: center; gap: 8px;"><span>🕐</span><span>Mon – Fri, 09:00 – 17:00</span></a>
+    </div>
+  </div>
+
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px; border-top: 1px solid #E9E2D4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+    <span style="font-size: 13px; color: #6E675C;">© 2026 Lanternhouse Services. {{ rights }}</span>
+    <span style="font-size: 13px; color: #6E675C; font-style: italic; font-family: 'Newsreader', serif;">{{ motto }}</span>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 480}, &quot;lang&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;en&quot;, &quot;id&quot;], &quot;default&quot;: &quot;en&quot;, &quot;tsType&quot;: &quot;'en' | 'id'&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const en = (this.props.lang ?? 'en') === 'en';
+    return {
+      tagline: en
+        ? 'Architects of regulatory clarity. We build the legal foundation so your business can move forward without fear.'
+        : 'Arsitek kejelasan regulasi. Kami membangun fondasi hukum agar bisnis Anda melaju tanpa rasa takut.',
+      servicesTitle: en ? 'Services' : 'Layanan',
+      companyTitle: en ? 'Company' : 'Perusahaan',
+      officeTitle: en ? 'Office' : 'Kantor',
+      rights: en ? 'All rights reserved.' : 'Seluruh hak cipta dilindungi.',
+      motto: en ? 'A lantern through uncertainty.' : 'Lentera di tengah ketidakpastian.',
+      serviceLinks: (en
+        ? ['Incorporation & Investment', 'Operating Licenses', 'Labor & Global Mobility', 'Intellectual Property', 'Legal Documentation & Advisory']
+        : ['Fondasi Korporasi & Investasi', 'Izin Operasional', 'Ketenagakerjaan & Mobilitas Global', 'Kekayaan Intelektual', 'Dokumentasi Hukum & Penasihat']
+      ).map(label => ({ label })),
+      companyLinks: [
+        { label: en ? 'About' : 'Tentang', href: 'About.dc.html' },
+        { label: en ? 'Insights' : 'Wawasan', href: 'Insights.dc.html' },
+        { label: en ? 'Partners' : 'Mitra', href: 'Partners.dc.html' },
+        { label: en ? 'Industries' : 'Industri', href: 'Industries.dc.html' },
+        { label: en ? 'Contact' : 'Kontak', href: 'Contact.dc.html' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

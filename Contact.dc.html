@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Contact — Lanternhouse Services</title>
+<meta name="description" content="Tell Lanternhouse Services about your business plan. We reply within one working day. Jakarta and Bali, Indonesia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FAF8F4; overflow-x: hidden; }
+  a { color: #1C1A17; text-decoration: none; }
+  a:hover { color: #A66A1E; }
+  @keyframes lsFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #A66A1E !important; }
+</style>
+</helmet>
+
+<div style="background: #FAF8F4; color: #1C1A17; font-family: 'Instrument Sans', sans-serif; min-height: 100vh;">
+  <dc-import name="Header" lang="{{ lang }}" active="contact" on-lang="{{ onLang }}" hint-size="100%,72px"></dc-import>
+
+  <section data-screen-label="Contact" style="max-width: 1200px; margin: 0 auto; padding: 100px 24px 110px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 64px; align-items: start; animation: lsFadeUp .9s ease both;">
+
+    <div>
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A66A1E; display: block; margin-bottom: 22px;">{{ label }}</span>
+      <h1 style="margin: 0 0 24px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance;">{{ title }}</h1>
+      <p style="margin: 0 0 40px; font-size: 16px; line-height: 1.8; color: #6E675C; max-width: 440px; text-wrap: pretty;">{{ sub }}</p>
+
+      <div style="display: flex; flex-direction: column; gap: 18px; border-top: 1px solid #E9E2D4; padding-top: 32px; max-width: 440px;">
+        <a href="https://wa.me/6285770079981" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 12px; font-size: 15px; color: #4A443A;"><span>💬</span><span>WhatsApp · +62 857 7007 9981</span></a>
+        <a href="mailto:hallo.lanternhouse@outlook.com" style="display: flex; align-items: center; gap: 12px; font-size: 15px; color: #4A443A;"><span>✉️</span><span>hallo.lanternhouse@outlook.com</span></a>
+        <a href="https://calendly.com/hallo-lanternhouse" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 12px; font-size: 15px; color: #4A443A;"><span>🕐</span><span>{{ hoursLine }}</span></a>
+        <span style="display: flex; align-items: center; gap: 12px; font-size: 15px; color: #4A443A;"><span>📍</span><span>Jakarta · Bali, Indonesia</span></span>
+      </div>
+    </div>
+
+    <div style="border: 1px solid #E9E2D4; border-radius: 20px; background: #FFFDF9; padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; gap: 18px;">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <label style="font-size: 13px; font-weight: 600; color: #4A443A;">{{ fName }}</label>
+        <input value="{{ name }}" onChange="{{ setName }}" placeholder="{{ phName }}" style="border: 1px solid #E0D8C7; border-radius: 10px; padding: 13px 16px; font-size: 15px; font-family: inherit; background: #FAF8F4; color: #1C1A17;">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <label style="font-size: 13px; font-weight: 600; color: #4A443A;">{{ fEmail }}</label>
+        <input value="{{ email }}" onChange="{{ setEmail }}" placeholder="{{ phEmail }}" type="email" style="border: 1px solid #E0D8C7; border-radius: 10px; padding: 13px 16px; font-size: 15px; font-family: inherit; background: #FAF8F4; color: #1C1A17;">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <label style="font-size: 13px; font-weight: 600; color: #4A443A;">{{ fCompany }}</label>
+        <input value="{{ company }}" onChange="{{ setCompany }}" placeholder="{{ phCompany }}" style="border: 1px solid #E0D8C7; border-radius: 10px; padding: 13px 16px; font-size: 15px; font-family: inherit; background: #FAF8F4; color: #1C1A17;">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <label style="font-size: 13px; font-weight: 600; color: #4A443A;">{{ fService }}</label>
+        <select value="{{ service }}" onChange="{{ setService }}" style="border: 1px solid #E0D8C7; border-radius: 10px; padding: 13px 16px; font-size: 15px; font-family: inherit; background: #FAF8F4; color: #1C1A17; appearance: none;">
+          <sc-for list="{{ serviceOptions }}" as="opt" hint-placeholder-count="6">
+            <option value="{{ opt.v }}">{{ opt.v }}</option>
+          </sc-for>
+        </select>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <label style="font-size: 13px; font-weight: 600; color: #4A443A;">{{ fMessage }}</label>
+        <textarea value="{{ message }}" onChange="{{ setMessage }}" placeholder="{{ phMessage }}" rows="5" style="border: 1px solid #E0D8C7; border-radius: 10px; padding: 13px 16px; font-size: 15px; font-family: inherit; background: #FAF8F4; color: #1C1A17; resize: vertical;"></textarea>
+      </div>
+      <button onClick="{{ submit }}" style="margin-top: 6px; background: #1C1A17; color: #FAF8F4; border: none; cursor: pointer; padding: 16px 24px; border-radius: 10px; font-size: 15px; font-weight: 600; font-family: inherit; transition: background .2s;" style-hover="background: #A66A1E;">{{ fSubmit }}</button>
+      <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #A9A093; text-align: center;">{{ fNote }}</p>
+    </div>
+  </section>
+
+  <dc-import name="Footer" lang="{{ lang }}" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    lang: (typeof localStorage !== 'undefined' && localStorage.getItem('ls-lang')) || 'en',
+    name: '', email: '', company: '', service: '', message: '',
+  };
+  setLang = (lang) => { try { localStorage.setItem('ls-lang', lang); } catch (e) {} this.setState({ lang }); };
+
+  renderVals() {
+    const lang = this.state.lang;
+    const en = lang === 'en';
+
+    const services = en
+      ? ['Incorporation & Investment', 'Operating Licenses', 'Labor & Global Mobility', 'Intellectual Property', 'Legal Documentation & Advisory', 'Not sure yet']
+      : ['Fondasi Korporasi & Investasi', 'Izin Operasional', 'Ketenagakerjaan & Mobilitas Global', 'Kekayaan Intelektual', 'Dokumentasi Hukum & Penasihat', 'Belum yakin'];
+
+    const submit = () => {
+      const s = this.state;
+      const lines = en
+        ? ['Hello Lanternhouse, I would like to discuss my business plan.', '', 'Name: ' + s.name, 'Email: ' + s.email, 'Company: ' + s.company, 'Service needed: ' + (s.service || services[5]), '', 'About my needs:', s.message]
+        : ['Halo Lanternhouse, saya ingin mendiskusikan rencana bisnis saya.', '', 'Nama: ' + s.name, 'Email: ' + s.email, 'Perusahaan: ' + s.company, 'Layanan yang dibutuhkan: ' + (s.service || services[5]), '', 'Tentang kebutuhan saya:', s.message];
+      window.open('https://wa.me/6285770079981?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    };
+
+    return {
+      lang,
+      onLang: this.setLang,
+      label: en ? 'Contact' : 'Kontak',
+      title: en ? 'Tell us where you want to go.' : 'Ceritakan ke mana Anda ingin melangkah.',
+      sub: en
+        ? 'Write a few lines about your plan. We read every message ourselves and reply within one working day, usually faster.'
+        : 'Tulis beberapa baris tentang rencana Anda. Kami membaca setiap pesan sendiri dan membalas dalam satu hari kerja, biasanya lebih cepat.',
+      hoursLine: en ? 'Mon – Fri, 09:00 – 17:00 · book a slot' : 'Senin – Jumat, 09.00 – 17.00 · pilih jadwal',
+      fName: en ? 'Name' : 'Nama',
+      fEmail: 'Email',
+      fCompany: en ? 'Company name' : 'Nama perusahaan',
+      fService: en ? 'Service needed' : 'Layanan yang dibutuhkan',
+      fMessage: en ? 'Tell us what you need' : 'Ceritakan kebutuhan Anda',
+      fSubmit: en ? 'Send via WhatsApp' : 'Kirim lewat WhatsApp',
+      fNote: en
+        ? 'Sending opens WhatsApp with your message ready to go. Nothing is stored on this site.'
+        : 'Tombol kirim membuka WhatsApp dengan pesan Anda yang sudah siap. Tidak ada data yang disimpan di situs ini.',
+      phName: en ? 'Your full name' : 'Nama lengkap Anda',
+      phEmail: en ? 'you@company.com' : 'anda@perusahaan.com',
+      phCompany: en ? 'Or the name you have in mind' : 'Atau nama yang sedang Anda pikirkan',
+      phMessage: en
+        ? 'The industry, the timeline, the questions keeping you up at night...'
+        : 'Industrinya, target waktunya, pertanyaan yang membuat Anda sulit tidur...',
+      serviceOptions: services.map(v => ({ v })),
+      name: this.state.name, email: this.state.email, company: this.state.company,
+      service: this.state.service, message: this.state.message,
+      setName: (e) => this.setState({ name: e.target.value }),
+      setEmail: (e) => this.setState({ email: e.target.value }),
+      setCompany: (e) => this.setState({ company: e.target.value }),
+      setService: (e) => this.setState({ service: e.target.value }),
+      setMessage: (e) => this.setState({ message: e.target.value }),
+      submit,
+    };
+  }
+}
+</script>
+</body>
+</html>

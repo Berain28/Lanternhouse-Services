@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>About — Lanternhouse Services</title>
+<meta name="description" content="Lanternhouse Services is a business consulting firm founded in Jakarta in 2023. Architects of the future of business, not just advisors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FAF8F4; overflow-x: hidden; }
+  a { color: #1C1A17; text-decoration: none; }
+  a:hover { color: #A66A1E; }
+  @keyframes lsFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+
+<div style="background: #FAF8F4; color: #1C1A17; font-family: 'Instrument Sans', sans-serif; min-height: 100vh;">
+  <dc-import name="Header" lang="{{ lang }}" active="about" on-lang="{{ onLang }}" hint-size="100%,72px"></dc-import>
+
+  <section data-screen-label="About hero" style="max-width: 1200px; margin: 0 auto; padding: 100px 24px 80px; animation: lsFadeUp .9s ease both;">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A66A1E; display: block; margin-bottom: 22px;">{{ label }}</span>
+    <h1 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(38px, 5.6vw, 72px); line-height: 1.08; letter-spacing: -0.02em; max-width: 880px; text-wrap: balance;">{{ title }}</h1>
+  </section>
+
+  <section data-screen-label="Who we are" style="border-top: 1px solid #E9E2D4;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 90px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; align-items: start;">
+      <div>
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A66A1E; display: block; margin-bottom: 18px;">{{ whoLabel }}</span>
+        <h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.14; letter-spacing: -0.01em; text-wrap: balance;">{{ whoTitle }}</h2>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 22px; font-size: 16px; line-height: 1.8; color: #4A443A;">
+        <p style="margin: 0; text-wrap: pretty;">{{ whoP1 }}</p>
+        <p style="margin: 0; text-wrap: pretty;">{{ whoP2 }}</p>
+        <p style="margin: 0; font-family: 'Newsreader', serif; font-style: italic; font-size: 20px; line-height: 1.6; color: #A66A1E; border-top: 1px solid #E9E2D4; padding-top: 22px; text-wrap: pretty;">{{ whoP3 }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Values" style="background: #F3EFE6; border-top: 1px solid #E9E2D4; border-bottom: 1px solid #E9E2D4;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 90px 24px;">
+      <div style="max-width: 640px; margin-bottom: 52px;">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A66A1E; display: block; margin-bottom: 18px;">{{ valuesLabel }}</span>
+        <h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.14; letter-spacing: -0.01em; text-wrap: balance;">{{ valuesTitle }}</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+        <sc-for list="{{ values }}" as="v" hint-placeholder-count="4">
+          <div style="background: #FAF8F4; border: 1px solid #E9E2D4; border-radius: 14px; padding: 30px 28px; display: flex; flex-direction: column; gap: 12px;">
+            <span style="font-family: 'Newsreader', serif; font-style: italic; font-size: 15px; color: #A66A1E;">{{ v.num }}</span>
+            <span style="font-size: 18px; font-weight: 600;">{{ v.title }}</span>
+            <span style="font-size: 14.5px; line-height: 1.7; color: #6E675C;">{{ v.desc }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Differentiators" style="max-width: 1200px; margin: 0 auto; padding: 100px 24px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: start;">
+      <div>
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A66A1E; display: block; margin-bottom: 18px;">{{ diffLabel }}</span>
+        <h2 style="margin: 0 0 20px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.14; letter-spacing: -0.01em; text-wrap: balance;">{{ diffTitle }}</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #6E675C; max-width: 380px;">{{ diffSub }}</p>
+      </div>
+      <div style="display: flex; flex-direction: column;">
+        <sc-for list="{{ diffs }}" as="d" hint-placeholder-count="3">
+          <div style="display: flex; gap: 24px; padding: 28px 0; border-bottom: 1px solid #E9E2D4;">
+            <span style="font-family: 'Newsreader', serif; font-style: italic; font-size: 26px; color: #A66A1E; flex-shrink: 0; width: 44px;">{{ d.num }}</span>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <span style="font-size: 17px; font-weight: 600;">{{ d.title }}</span>
+              <span style="font-size: 14.5px; line-height: 1.7; color: #6E675C;">{{ d.desc }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="About CTA" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 110px;">
+    <div style="background: #1C1A17; color: #FAF8F4; border-radius: 22px; padding: clamp(44px, 6vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px;">
+      <h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(26px, 3.4vw, 42px); line-height: 1.12; max-width: 560px; text-wrap: balance;">{{ ctaTitle }}</h2>
+      <a href="Contact.dc.html" style="background: #FAF8F4; color: #1C1A17; padding: 16px 34px; border-radius: 10px; font-size: 15px; font-weight: 600; transition: background .2s; flex-shrink: 0;" style-hover="background: #A66A1E; color: #FAF8F4;">{{ cta }}</a>
+    </div>
+  </section>
+
+  <dc-import name="Footer" lang="{{ lang }}" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { lang: (typeof localStorage !== 'undefined' && localStorage.getItem('ls-lang')) || 'en' };
+  setLang = (lang) => { try { localStorage.setItem('ls-lang', lang); } catch (e) {} this.setState({ lang }); };
+
+  renderVals() {
+    const lang = this.state.lang;
+    const en = lang === 'en';
+
+    const values = (en ? [
+      ['Integrity', 'Uncompromising honesty in every action. Transparent processes, accountable results.'],
+      ['Innovation', 'Every experience, rule, insight and relationship we hold goes into the solutions we build for our partners.'],
+      ['Collaboration', 'We create room for success together with clients, communities and our networks, as equal working partners.'],
+      ['Sustainability', 'We weigh results against the future, so the businesses our partners run are built to last.'],
+    ] : [
+      ['Integritas', 'Kejujuran tanpa kompromi dalam setiap tindakan. Proses transparan, hasil yang dapat dipertanggungjawabkan.'],
+      ['Inovasi', 'Setiap pengalaman, aturan, literasi dan relasi yang kami miliki dituangkan ke dalam solusi bagi tiap mitra kami.'],
+      ['Kolaborasi', 'Bersama klien, komunitas dan relasi, kami menciptakan ruang kesuksesan sebagai mitra kerja yang setara.'],
+      ['Keberlanjutan', 'Kami menimbang hasil terhadap masa depan, agar bisnis yang mitra kami jalankan bertahan lama.'],
+    ]).map(([title, desc], i) => ({ title, desc, num: '0' + (i + 1) }));
+
+    const diffs = (en ? [
+      ['Holistic impact', 'Solutions that balance business goals with regulation and the community around them.'],
+      ['Ethical anchor', 'An ethical approach that thinks in long term consequences, preventing problems before they arrive.'],
+      ['Cross generational thinking', 'Business foundations designed to stay relevant and measurable for the next ten to twenty years.'],
+    ] : [
+      ['Dampak holistik', 'Solusi yang menyeimbangkan tujuan bisnis dengan regulasi serta lingkungan di sekitarnya.'],
+      ['Jangkar etis', 'Pendekatan etis yang memikirkan konsekuensi jangka panjang, mencegah masalah sebelum datang.'],
+      ['Cara berpikir lintas generasi', 'Fondasi bisnis yang dirancang tetap relevan dan terukur untuk sepuluh hingga dua puluh tahun mendatang.'],
+    ]).map(([title, desc], i) => ({ title, desc, num: '0' + (i + 1) }));
+
+    return {
+      lang,
+      onLang: this.setLang,
+      label: en ? 'About' : 'Tentang Kami',
+      title: en
+        ? 'We are not just advisors. We are architects of the future of business.'
+        : 'Kami bukan sekadar penasihat. Kami adalah arsitek masa depan bisnis.',
+      whoLabel: en ? 'Who we are' : 'Siapa kami',
+      whoTitle: en
+        ? 'Founded in Jakarta in 2023, with one conviction.'
+        : 'Berdiri di Jakarta pada 2023, dengan satu keyakinan.',
+      whoP1: en
+        ? 'Lanternhouse Services carries a vision to change the business landscape in Indonesia, where business owners no longer worry about regulatory complexity or fear change. As business architects, we make sure doing business in Indonesia never feels difficult.'
+        : 'Lanternhouse Services mengusung visi untuk mengubah lanskap bisnis di Indonesia, di mana para pebisnis tidak perlu lagi khawatir dengan kompleksitas regulasi dan takut akan perubahan. Sebagai arsitek bisnis, kami pastikan berbisnis di Indonesia tidak pernah terasa sulit.',
+      whoP2: en
+        ? 'Significant change should never stop anyone from doing business. We offer a framework to keep moving forward, from startups to multinationals, with solutions that make a business grow, resilient and stable, without fear.'
+        : 'Perubahan besar tidak boleh menghalangi siapa pun untuk berbisnis. Kami menawarkan kerangka untuk terus melangkah maju, dari startup hingga perusahaan multinasional, dengan solusi yang membuat bisnis bertumbuh, tangguh dan stabil tanpa ketakutan.',
+      whoP3: en
+        ? 'The word Lantern in our name is a commitment: guiding organizations through uncertainty with clarity, wisdom and steady ethical conviction.'
+        : 'Kata Lantern dalam nama kami adalah komitmen: membimbing organisasi melalui ketidakpastian dengan kejernihan, kebijaksanaan dan keyakinan etis yang teguh.',
+      valuesLabel: en ? 'Our values' : 'Nilai kami',
+      valuesTitle: en
+        ? 'Four pillars we plant into everything we do.'
+        : 'Empat pilar yang kami tanamkan dalam semua yang kami kerjakan.',
+      values,
+      diffLabel: en ? 'What sets us apart' : 'Pembeda kami',
+      diffTitle: en ? 'Three ways of thinking we never leave home without.' : 'Tiga cara berpikir yang selalu kami bawa.',
+      diffSub: en
+        ? 'Anyone can file paperwork. The difference is in how you think before the first form is filled.'
+        : 'Siapa pun bisa mengurus berkas. Bedanya ada pada cara berpikir sebelum formulir pertama diisi.',
+      diffs,
+      ctaTitle: en
+        ? 'Curious how we would approach your business? Let us talk.'
+        : 'Penasaran bagaimana kami akan menangani bisnis Anda? Mari bicara.',
+      cta: en ? 'Book Now' : 'Jadwalkan Sekarang',
+    };
+  }
+}
+</script>
+</body>
+</html>

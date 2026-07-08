@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Services — Lanternhouse Services</title>
+<meta name="description" content="Five clusters, sixty plus services, one regulatory perimeter. Incorporation, sector licenses, labor, intellectual property and legal advisory in Indonesia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FAF8F4; overflow-x: hidden; }
+  a { color: #1C1A17; text-decoration: none; }
+  a:hover { color: #A66A1E; }
+  @keyframes lsFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+
+<div style="background: #FAF8F4; color: #1C1A17; font-family: 'Instrument Sans', sans-serif; min-height: 100vh;">
+  <dc-import name="Header" lang="{{ lang }}" active="services" on-lang="{{ onLang }}" hint-size="100%,72px"></dc-import>
+
+  <section data-screen-label="Services hero" style="max-width: 1200px; margin: 0 auto; padding: 100px 24px 72px; animation: lsFadeUp .9s ease both;">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A66A1E; display: block; margin-bottom: 22px;">{{ label }}</span>
+    <h1 style="margin: 0 0 26px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(38px, 5.6vw, 72px); line-height: 1.05; letter-spacing: -0.02em; max-width: 800px; text-wrap: balance;">{{ title }}</h1>
+    <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #6E675C; max-width: 580px; text-wrap: pretty;">{{ sub }}</p>
+  </section>
+
+  <section data-screen-label="Service clusters detail" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 100px; display: flex; flex-direction: column; gap: 18px;">
+    <sc-for list="{{ clusters }}" as="c" hint-placeholder-count="5">
+      <div style="border: 1px solid #E9E2D4; border-radius: 18px; background: #FFFDF9; padding: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px;">
+        <div style="max-width: 420px;">
+          <span style="font-family: 'Newsreader', serif; font-style: italic; font-size: 17px; color: #A66A1E; display: block; margin-bottom: 12px;">{{ c.num }}</span>
+          <h2 style="margin: 0 0 14px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; letter-spacing: -0.01em;">{{ c.title }}</h2>
+          <p style="margin: 0; font-family: 'Newsreader', serif; font-style: italic; font-size: 18px; line-height: 1.6; color: #6E675C;">{{ c.tagline }}</p>
+        </div>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+          <sc-for list="{{ c.items }}" as="it" hint-placeholder-count="5">
+            <li style="padding: 13px 0; border-bottom: 1px solid #F0EBDF; font-size: 15px; line-height: 1.6; color: #4A443A; display: flex; gap: 12px;"><span style="color: #A66A1E;">—</span><span>{{ it.name }}</span></li>
+          </sc-for>
+        </ul>
+      </div>
+    </sc-for>
+  </section>
+
+  <section data-screen-label="Services CTA" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 110px;">
+    <div style="background: #1C1A17; color: #FAF8F4; border-radius: 22px; padding: clamp(44px, 6vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px;">
+      <h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(26px, 3.4vw, 42px); line-height: 1.12; max-width: 560px; text-wrap: balance;">{{ ctaTitle }}</h2>
+      <a href="Contact.dc.html" style="background: #FAF8F4; color: #1C1A17; padding: 16px 34px; border-radius: 10px; font-size: 15px; font-weight: 600; transition: background .2s; flex-shrink: 0;" style-hover="background: #A66A1E; color: #FAF8F4;">{{ cta }}</a>
+    </div>
+  </section>
+
+  <dc-import name="Footer" lang="{{ lang }}" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { lang: (typeof localStorage !== 'undefined' && localStorage.getItem('ls-lang')) || 'en' };
+  setLang = (lang) => { try { localStorage.setItem('ls-lang', lang); } catch (e) {} this.setState({ lang }); };
+
+  renderVals() {
+    const lang = this.state.lang;
+    const en = lang === 'en';
+
+    const data = en ? [
+      ['Corporate Foundations & Investment', 'Setting up your legal vessel, and keeping it seaworthy.', [
+        'Limited Liability Company (PT) establishment',
+        'Commanditaire Vennootschap (CV) establishment',
+        'Business Identification Number (NIB) issuance and management',
+        'Quarterly Investment Activity Reports (LKPM)',
+        'Legal due diligence',
+      ]],
+      ['Sector Based Operating Licenses', 'Industry specific approvals, built on deep knowledge of each authority.', [
+        'Industrial factory licenses',
+        'Trading licenses',
+        'Construction licenses',
+        'BPOM certification for food and drugs',
+        'Halal certificates',
+        'Energy sector permits',
+        'Health sector permits',
+        'ICT and innovation permits',
+        'Tourism licenses',
+        'Hospitality licenses',
+      ]],
+      ['Labor & Global Mobility', 'Bringing talent across borders, lawfully and without friction.', [
+        'RPTKA drafting and ratification',
+        'Foreign worker permits (IMTA)',
+        'Company regulations and policies',
+        'Employment contracts and agreements',
+      ]],
+      ['Intellectual Property', 'Protecting the assets that never appear on your balance sheet.', [
+        'Patent registration and enforcement',
+        'Trademarks, including the Madrid Protocol',
+        'Copyright registration',
+        'Industrial design protection',
+      ]],
+      ['Legal Documentation & Advisory', 'Written instruments and analysis that prevent disputes before they start.', [
+        'Contract drafting and review',
+        'Legal opinions',
+        'Negotiation support',
+        'Dispute prevention strategy',
+        'Regulatory compliance and litigation risk management',
+      ]],
+    ] : [
+      ['Fondasi Korporasi & Investasi', 'Mendirikan wadah hukum Anda, lalu menjaganya tetap layak berlayar.', [
+        'Pendirian Perseroan Terbatas (PT)',
+        'Pendirian Commanditaire Vennootschap (CV)',
+        'Penerbitan dan pengelolaan Nomor Induk Berusaha (NIB)',
+        'Laporan Kegiatan Penanaman Modal (LKPM) triwulanan',
+        'Uji tuntas hukum (legal due diligence)',
+      ]],
+      ['Izin Operasional Berbasis Sektor', 'Persetujuan spesifik industri, dibangun atas pengetahuan mendalam tiap otoritas.', [
+        'Izin pabrik industri',
+        'Izin perdagangan',
+        'Izin konstruksi',
+        'Sertifikasi BPOM untuk obat dan makanan',
+        'Sertifikat Halal',
+        'Perizinan bidang energi',
+        'Perizinan bidang kesehatan',
+        'Perizinan bidang TIK dan inovasi',
+        'Perizinan pariwisata',
+        'Perizinan perhotelan',
+      ]],
+      ['Ketenagakerjaan & Mobilitas Global', 'Membawa talenta lintas batas, sesuai hukum dan tanpa hambatan.', [
+        'Penyusunan dan pengesahan RPTKA',
+        'Izin kerja tenaga asing (IMTA)',
+        'Peraturan dan kebijakan perusahaan',
+        'Kontrak dan perjanjian kerja',
+      ]],
+      ['Kekayaan Intelektual', 'Melindungi aset yang tak tercatat di neraca.', [
+        'Pendaftaran dan pelaksanaan paten',
+        'Merek dagang, termasuk Protokol Madrid',
+        'Pendaftaran hak cipta',
+        'Perlindungan desain industri',
+      ]],
+      ['Dokumentasi Hukum & Penasihat', 'Instrumen tertulis dan analisa untuk mencegah sengketa sebelum terjadi.', [
+        'Penyusunan dan peninjauan kontrak',
+        'Pendapat hukum',
+        'Dukungan negosiasi',
+        'Strategi pencegahan sengketa',
+        'Kepatuhan regulasi dan manajemen risiko litigasi',
+      ]],
+    ];
+
+    return {
+      lang,
+      onLang: this.setLang,
+      label: en ? 'Services' : 'Layanan',
+      title: en
+        ? 'Five clusters. Sixty plus services. One regulatory perimeter.'
+        : 'Lima klaster. Enam puluh layanan lebih. Satu perimeter regulasi.',
+      sub: en
+        ? 'Our work covers the entire administrative life of an Indonesian business. From incorporation to sector licenses, labor, intellectual property and ongoing counsel, all under one engagement.'
+        : 'Pekerjaan kami mencakup seluruh hidup administratif sebuah bisnis di Indonesia. Dari pendirian, izin sektor, ketenagakerjaan, kekayaan intelektual, sampai pendampingan berkelanjutan, dalam satu penugasan.',
+      clusters: data.map(([title, tagline, items], i) => ({
+        num: '0' + (i + 1),
+        title, tagline,
+        items: items.map(name => ({ name })),
+      })),
+      ctaTitle: en
+        ? 'Not sure which cluster you need? Start with one conversation.'
+        : 'Belum yakin klaster mana yang Anda butuhkan? Mulai dari satu percakapan.',
+      cta: en ? 'Book Now' : 'Jadwalkan Sekarang',
+    };
+  }
+}
+</script>
+</body>
+</html>

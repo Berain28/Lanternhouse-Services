@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Insights — Lanternhouse Services</title>
+<meta name="description" content="Stories and practical notes on doing business in Indonesia: regulation, permits, and growth stories from Lanternhouse clients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FAF8F4; overflow-x: hidden; }
+  a { color: #1C1A17; text-decoration: none; }
+  a:hover { color: #A66A1E; }
+  @keyframes lsFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+
+<div style="background: #FAF8F4; color: #1C1A17; font-family: 'Instrument Sans', sans-serif; min-height: 100vh;">
+  <dc-import name="Header" lang="{{ lang }}" active="insights" on-lang="{{ onLang }}" hint-size="100%,72px"></dc-import>
+
+  <section data-screen-label="Insights hero" style="max-width: 1200px; margin: 0 auto; padding: 100px 24px 72px; animation: lsFadeUp .9s ease both;">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A66A1E; display: block; margin-bottom: 22px;">{{ label }}</span>
+    <h1 style="margin: 0 0 26px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(38px, 5.6vw, 72px); line-height: 1.05; letter-spacing: -0.02em; max-width: 820px; text-wrap: balance;">{{ title }}</h1>
+    <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #6E675C; max-width: 560px; text-wrap: pretty;">{{ sub }}</p>
+  </section>
+
+  <!-- Featured client story -->
+  <section data-screen-label="Featured story" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 56px;">
+    <div style="border: 1px solid #E9E2D4; border-radius: 20px; background: #1C1A17; color: #FAF8F4; padding: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center;">
+      <div>
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #C98A3B; display: block; margin-bottom: 18px;">{{ featLabel }}</span>
+        <h2 style="margin: 0 0 18px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.15; text-wrap: balance;">{{ featTitle }}</h2>
+        <p style="margin: 0 0 24px; font-size: 15.5px; line-height: 1.8; color: #B8B0A2; text-wrap: pretty;">{{ featExcerpt }}</p>
+        <span style="font-size: 13px; color: #8A8172;">{{ featMeta }}</span>
+      </div>
+      <div style="aspect-ratio: 1.618 / 1; border-radius: 14px; background: repeating-linear-gradient(-45deg, #2A2723 0 14px, #242118 14px 28px); border: 1px solid #3A362F; display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: monospace; font-size: 12px; color: #8A8172;">{{ imgPlaceholder }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article grid -->
+  <section data-screen-label="Articles" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 110px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+    <sc-for list="{{ posts }}" as="post" hint-placeholder-count="6">
+      <article style="border: 1px solid #E9E2D4; border-radius: 16px; background: #FFFDF9; padding: 30px 28px; display: flex; flex-direction: column; gap: 14px; transition: border-color .25s, transform .25s;" style-hover="border-color: #A66A1E; transform: translateY(-3px);">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #A66A1E;">{{ post.tag }}</span>
+        <h3 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 500; font-size: 22px; line-height: 1.25; text-wrap: balance;">{{ post.title }}</h3>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.7; color: #6E675C; flex-grow: 1;">{{ post.excerpt }}</p>
+        <span style="font-size: 13px; color: #A9A093; border-top: 1px solid #F0EBDF; padding-top: 14px;">{{ post.meta }}</span>
+      </article>
+    </sc-for>
+  </section>
+
+  <dc-import name="Footer" lang="{{ lang }}" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { lang: (typeof localStorage !== 'undefined' && localStorage.getItem('ls-lang')) || 'en' };
+  setLang = (lang) => { try { localStorage.setItem('ls-lang', lang); } catch (e) {} this.setState({ lang }); };
+
+  renderVals() {
+    const lang = this.state.lang;
+    const en = lang === 'en';
+
+    const posts = (en ? [
+      ['Client story', 'How Kuliner Nusantara went from one kitchen to three cities', 'Budi Santoso started with a single rented kitchen. BPOM registration and Halal certification opened the doors that franchising needed.', 'Client story · 6 min read'],
+      ['Client story', 'Apex Holdings and the foundation that still holds', 'A holding structure built in 2023 that has carried two acquisitions since. What we set up, and why it still works.', 'Client story · 5 min read'],
+      ['Guide', 'PT or CV: choosing your first legal vessel', 'The honest differences in cost, liability and credibility, and the cases where a CV is genuinely the better start.', 'Guide · 8 min read'],
+      ['Guide', 'KBLI 2025: reading the codes before they read you', 'Your KBLI code decides which licenses you need and how much capital is required. Choose it before you commit.', 'Guide · 7 min read'],
+      ['Note', 'LKPM reports: small filing, big consequences', 'The quarterly report many companies forget, and what happens to your licenses when they do.', 'Note · 4 min read'],
+      ['Note', 'Hiring foreign talent without the headache', 'RPTKA, work permits and stay permits form one chain. Break one link and the whole thing stalls.', 'Note · 5 min read'],
+    ] : [
+      ['Cerita klien', 'Bagaimana Kuliner Nusantara tumbuh dari satu dapur ke tiga kota', 'Budi Santoso memulai dari satu dapur sewaan. Registrasi BPOM dan sertifikasi Halal membuka pintu yang dibutuhkan untuk waralaba.', 'Cerita klien · baca 6 menit'],
+      ['Cerita klien', 'Apex Holdings dan fondasi yang masih kokoh', 'Struktur holding yang dibangun pada 2023 dan telah melewati dua akuisisi. Apa yang kami siapkan, dan mengapa masih berfungsi.', 'Cerita klien · baca 5 menit'],
+      ['Panduan', 'PT atau CV: memilih wadah hukum pertama Anda', 'Perbedaan jujur soal biaya, tanggung jawab dan kredibilitas, serta kasus di mana CV justru awal yang lebih baik.', 'Panduan · baca 8 menit'],
+      ['Panduan', 'KBLI 2025: membaca kode sebelum kode membaca Anda', 'Kode KBLI menentukan izin apa yang Anda butuhkan dan berapa modal yang disyaratkan. Pilih sebelum berkomitmen.', 'Panduan · baca 7 menit'],
+      ['Catatan', 'Laporan LKPM: berkas kecil, akibat besar', 'Laporan triwulanan yang sering dilupakan perusahaan, dan apa yang terjadi pada izin Anda bila itu terjadi.', 'Catatan · baca 4 menit'],
+      ['Catatan', 'Merekrut talenta asing tanpa pusing', 'RPTKA, izin kerja dan izin tinggal adalah satu rantai. Putus satu mata rantai, seluruh proses berhenti.', 'Catatan · baca 5 menit'],
+    ]).map(([tag, title, excerpt, meta]) => ({ tag, title, excerpt, meta }));
+
+    return {
+      lang,
+      onLang: this.setLang,
+      label: en ? 'Insights' : 'Wawasan',
+      title: en
+        ? 'Stories and notes from inside the regulatory perimeter.'
+        : 'Cerita dan catatan dari dalam perimeter regulasi.',
+      sub: en
+        ? 'Growth stories from our clients, plus practical guides we wish every founder had read before their first filing.'
+        : 'Cerita pertumbuhan dari klien kami, ditambah panduan praktis yang kami harap dibaca setiap pendiri sebelum pengajuan pertamanya.',
+      featLabel: en ? 'Featured story' : 'Cerita utama',
+      featTitle: en
+        ? 'TechNova: entering Indonesia without losing a quarter to paperwork'
+        : 'TechNova: masuk ke Indonesia tanpa kehilangan satu kuartal untuk berkas',
+      featExcerpt: en
+        ? 'A foreign software company, a PT PMA, and a launch date that could not move. How the entity, licenses and first work permits landed in time for the team to start selling.'
+        : 'Perusahaan perangkat lunak asing, sebuah PT PMA, dan tanggal peluncuran yang tidak bisa digeser. Bagaimana badan usaha, izin dan izin kerja pertama selesai tepat waktu agar tim bisa mulai berjualan.',
+      featMeta: en ? 'Client story · 7 min read' : 'Cerita klien · baca 7 menit',
+      imgPlaceholder: en ? 'story photo — drop yours here' : 'foto cerita — letakkan milik Anda di sini',
+      posts,
+    };
+  }
+}
+</script>
+</body>
+</html>

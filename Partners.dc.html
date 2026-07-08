@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Partners — Lanternhouse Services</title>
+<meta name="description" content="Lanternhouse Services works alongside Indonesian ministries, agencies and local networks to move permits and approvals forward.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FAF8F4; overflow-x: hidden; }
+  a { color: #1C1A17; text-decoration: none; }
+  a:hover { color: #A66A1E; }
+  @keyframes lsFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+
+<div style="background: #FAF8F4; color: #1C1A17; font-family: 'Instrument Sans', sans-serif; min-height: 100vh;">
+  <dc-import name="Header" lang="{{ lang }}" active="partners" on-lang="{{ onLang }}" hint-size="100%,72px"></dc-import>
+
+  <section data-screen-label="Partners hero" style="max-width: 1200px; margin: 0 auto; padding: 100px 24px 72px; animation: lsFadeUp .9s ease both;">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A66A1E; display: block; margin-bottom: 22px;">{{ label }}</span>
+    <h1 style="margin: 0 0 26px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(38px, 5.6vw, 72px); line-height: 1.05; letter-spacing: -0.02em; max-width: 820px; text-wrap: balance;">{{ title }}</h1>
+    <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #6E675C; max-width: 580px; text-wrap: pretty;">{{ sub }}</p>
+  </section>
+
+  <section data-screen-label="Authorities grid" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 90px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+    <sc-for list="{{ partners }}" as="p" hint-placeholder-count="8">
+      <div style="border: 1px solid #E9E2D4; border-radius: 16px; background: #FFFDF9; padding: 30px 28px; display: flex; flex-direction: column; gap: 10px; transition: border-color .25s;" style-hover="border-color: #A66A1E;">
+        <div style="width: 52px; height: 52px; border-radius: 12px; background: #F3EFE6; border: 1px dashed #D8CFBC; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #A9A093; letter-spacing: 0.06em; text-transform: uppercase; text-align: center;">logo</div>
+        <span style="font-size: 17px; font-weight: 600; margin-top: 6px;">{{ p.name }}</span>
+        <span style="font-size: 14px; line-height: 1.7; color: #6E675C;">{{ p.desc }}</span>
+      </div>
+    </sc-for>
+  </section>
+
+  <section data-screen-label="Partnership philosophy" style="background: #F3EFE6; border-top: 1px solid #E9E2D4; border-bottom: 1px solid #E9E2D4;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 90px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; align-items: start;">
+      <h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.14; letter-spacing: -0.01em; text-wrap: balance;">{{ philoTitle }}</h2>
+      <div style="display: flex; flex-direction: column; gap: 22px; font-size: 16px; line-height: 1.8; color: #4A443A;">
+        <p style="margin: 0; text-wrap: pretty;">{{ philoP1 }}</p>
+        <p style="margin: 0; text-wrap: pretty;">{{ philoP2 }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Partners CTA" style="max-width: 1200px; margin: 0 auto; padding: 100px 24px 110px;">
+    <div style="background: #1C1A17; color: #FAF8F4; border-radius: 22px; padding: clamp(44px, 6vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px;">
+      <h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(26px, 3.4vw, 42px); line-height: 1.12; max-width: 560px; text-wrap: balance;">{{ ctaTitle }}</h2>
+      <a href="Contact.dc.html" style="background: #FAF8F4; color: #1C1A17; padding: 16px 34px; border-radius: 10px; font-size: 15px; font-weight: 600; transition: background .2s; flex-shrink: 0;" style-hover="background: #A66A1E; color: #FAF8F4;">{{ cta }}</a>
+    </div>
+  </section>
+
+  <dc-import name="Footer" lang="{{ lang }}" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { lang: (typeof localStorage !== 'undefined' && localStorage.getItem('ls-lang')) || 'en' };
+  setLang = (lang) => { try { localStorage.setItem('ls-lang', lang); } catch (e) {} this.setState({ lang }); };
+
+  renderVals() {
+    const lang = this.state.lang;
+    const en = lang === 'en';
+    const data = en ? [
+      ['Kemenkumham', 'Ministry of Law and Human Rights. Entity establishment, deeds and legal entity registration.'],
+      ['BKPM / OSS', 'Investment Ministry and the OSS system. NIB issuance, risk based licensing and LKPM reporting.'],
+      ['Kemenaker', 'Ministry of Manpower. RPTKA approvals and foreign worker permits.'],
+      ['DJKI', 'Directorate General of Intellectual Property. Patents, trademarks, copyright and industrial designs.'],
+      ['BPOM', 'Food and Drug Authority. Product registration and certification for food, cosmetics and pharma.'],
+      ['BPJPH', 'Halal Product Assurance Agency. Halal certification from application to audit.'],
+      ['Sector ministries', 'Energy, Health, Communications, Tourism and more, depending on where your business operates.'],
+      ['Local networks', 'Notaries, regional offices and professional networks in Jakarta, Bali and across Indonesia.'],
+    ] : [
+      ['Kemenkumham', 'Kementerian Hukum dan HAM. Pendirian badan hukum, akta dan pendaftaran entitas.'],
+      ['BKPM / OSS', 'Kementerian Investasi dan sistem OSS. Penerbitan NIB, perizinan berbasis risiko dan pelaporan LKPM.'],
+      ['Kemenaker', 'Kementerian Ketenagakerjaan. Pengesahan RPTKA dan izin kerja tenaga asing.'],
+      ['DJKI', 'Direktorat Jenderal Kekayaan Intelektual. Paten, merek, hak cipta dan desain industri.'],
+      ['BPOM', 'Badan Pengawas Obat dan Makanan. Registrasi dan sertifikasi produk pangan, kosmetik dan farmasi.'],
+      ['BPJPH', 'Badan Penyelenggara Jaminan Produk Halal. Sertifikasi halal dari pengajuan hingga audit.'],
+      ['Kementerian sektor', 'Energi, Kesehatan, Komunikasi, Pariwisata dan lainnya, sesuai tempat bisnis Anda beroperasi.'],
+      ['Jaringan lokal', 'Notaris, kantor daerah dan jaringan profesional di Jakarta, Bali dan seluruh Indonesia.'],
+    ];
+    return {
+      lang,
+      onLang: this.setLang,
+      label: en ? 'Partners' : 'Mitra',
+      title: en
+        ? 'We never work alone, and neither will you.'
+        : 'Kami tidak pernah bekerja sendirian, dan Anda pun tidak.',
+      sub: en
+        ? 'Permits move through people and institutions. These are the authorities and networks we work alongside every day.'
+        : 'Izin bergerak lewat orang dan lembaga. Inilah otoritas dan jaringan tempat kami bekerja berdampingan setiap hari.',
+      partners: data.map(([name, desc]) => ({ name, desc })),
+      philoTitle: en
+        ? 'Collaboration is one of our four pillars, not a slogan.'
+        : 'Kolaborasi adalah satu dari empat pilar kami, bukan slogan.',
+      philoP1: en
+        ? 'Regulation in Indonesia lives across many desks. Knowing the rules is only half the work. The other half is knowing how each authority reads them, what they ask for, and how to prepare a file they can approve without going back and forth.'
+        : 'Regulasi di Indonesia hidup di banyak meja. Mengetahui aturannya baru separuh pekerjaan. Separuh lainnya adalah memahami cara tiap otoritas membacanya, apa yang mereka minta, dan bagaimana menyiapkan berkas yang bisa disetujui tanpa bolak balik.',
+      philoP2: en
+        ? 'That is why we keep investing in relationships with institutions and local networks. Not to cut corners, but to keep your process moving with clarity and respect for the rules.'
+        : 'Karena itulah kami terus merawat hubungan dengan berbagai instansi dan jaringan lokal. Bukan untuk memotong jalur, tetapi agar proses Anda terus bergerak dengan kejelasan dan hormat pada aturan.',
+      ctaTitle: en
+        ? 'Want to be part of the story? Talk to us about partnership.'
+        : 'Ingin menjadi bagian dari cerita ini? Bicarakan kemitraan dengan kami.',
+      cta: en ? 'Book Now' : 'Jadwalkan Sekarang',
+    };
+  }
+}
+</script>
+</body>
+</html>

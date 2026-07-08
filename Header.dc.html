@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  a { color: #1C1A17; text-decoration: none; }
+  a:hover { color: #A66A1E; }
+</style>
+</helmet>
+<header style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(250,248,244,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #E9E2D4; font-family: 'Instrument Sans', sans-serif;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+    <a href="Home.dc.html" style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+      <img src="assets/ls-logo.png" alt="Lanternhouse Services" style="width: 34px; height: 34px; object-fit: contain;">
+      <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.02em; color: #1C1A17;">Lanternhouse<span style="font-weight: 400; color: #6E675C;"> Services</span></span>
+    </a>
+
+    <nav style="display: flex; align-items: center; gap: 28px;" class="ls-desktop-nav">
+      <sc-for list="{{ links }}" as="lnk" hint-placeholder-count="6">
+        <a href="{{ lnk.href }}" style="font-size: 14px; font-weight: 500; color: {{ lnk.color }}; transition: color .2s;" style-hover="color: #A66A1E;">{{ lnk.label }}</a>
+      </sc-for>
+    </nav>
+
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <div style="display: flex; background: #EFE9DC; border-radius: 8px; padding: 3px; font-size: 12px; font-weight: 700;">
+        <button onClick="{{ setEn }}" style="border: none; cursor: pointer; padding: 5px 10px; border-radius: 6px; background: {{ enBg }}; color: {{ enColor }}; box-shadow: {{ enShadow }}; font-family: inherit; font-weight: 700; transition: all .2s;">EN</button>
+        <button onClick="{{ setId }}" style="border: none; cursor: pointer; padding: 5px 10px; border-radius: 6px; background: {{ idBg }}; color: {{ idColor }}; box-shadow: {{ idShadow }}; font-family: inherit; font-weight: 700; transition: all .2s;">ID</button>
+      </div>
+      <a href="Contact.dc.html" class="ls-desktop-cta" style="background: #1C1A17; color: #FAF8F4; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; transition: background .2s;" style-hover="background: #A66A1E; color: #FAF8F4;">{{ ctaLabel }}</a>
+      <button onClick="{{ toggleMenu }}" class="ls-burger" style="display: none; border: 1px solid #E0D8C7; background: transparent; border-radius: 8px; width: 40px; height: 40px; cursor: pointer; align-items: center; justify-content: center; flex-direction: column; gap: 4px; padding: 0;">
+        <span style="display: block; width: 16px; height: 2px; background: #1C1A17; border-radius: 2px;"></span>
+        <span style="display: block; width: 16px; height: 2px; background: #1C1A17; border-radius: 2px;"></span>
+        <span style="display: block; width: 16px; height: 2px; background: #1C1A17; border-radius: 2px;"></span>
+      </button>
+    </div>
+  </div>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="border-top: 1px solid #E9E2D4; background: #FAF8F4; padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 4px;">
+      <sc-for list="{{ links }}" as="lnk" hint-placeholder-count="6">
+        <a href="{{ lnk.href }}" style="font-size: 16px; font-weight: 600; color: #1C1A17; padding: 10px 4px; border-bottom: 1px solid #F0EBDF;">{{ lnk.label }}</a>
+      </sc-for>
+      <a href="Contact.dc.html" style="margin-top: 14px; background: #1C1A17; color: #FAF8F4; padding: 13px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; text-align: center;">{{ ctaLabel }}</a>
+    </div>
+  </sc-if>
+
+  <style>
+    @media (max-width: 920px) {
+      .ls-desktop-nav { display: none !important; }
+      .ls-desktop-cta { display: none !important; }
+      .ls-burger { display: flex !important; }
+    }
+  </style>
+</header>
+<div style="height: 72px;"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 120}, &quot;lang&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;en&quot;, &quot;id&quot;], &quot;default&quot;: &quot;en&quot;, &quot;tsType&quot;: &quot;'en' | 'id'&quot;}, &quot;active&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;insights&quot;, &quot;industries&quot;, &quot;services&quot;, &quot;partners&quot;, &quot;about&quot;, &quot;contact&quot;, &quot;&quot;], &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;onLang&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;(lang: 'en' | 'id') =&gt; void&quot;}}">
+class Component extends DCLogic {
+  state = { menuOpen: false };
+
+  renderVals() {
+    const lang = this.props.lang ?? 'en';
+    const en = lang === 'en';
+    const active = this.props.active ?? '';
+    const labels = en
+      ? { insights: 'Insights', industries: 'Industries', services: 'Services', partners: 'Partners', about: 'About', contact: 'Contact', cta: 'Book Now' }
+      : { insights: 'Wawasan', industries: 'Industri', services: 'Layanan', partners: 'Mitra', about: 'Tentang', contact: 'Kontak', cta: 'Jadwalkan Sekarang' };
+    const items = [
+      ['insights', 'Insights.dc.html'],
+      ['industries', 'Industries.dc.html'],
+      ['services', 'Services.dc.html'],
+      ['partners', 'Partners.dc.html'],
+      ['about', 'About.dc.html'],
+      ['contact', 'Contact.dc.html'],
+    ];
+    const links = items.map(([key, href]) => ({
+      label: labels[key],
+      href,
+      color: active === key ? '#A66A1E' : '#4A443A',
+    }));
+    const pick = (cond) => cond
+      ? { bg: '#1C1A17', color: '#FAF8F4', shadow: 'none' }
+      : { bg: 'transparent', color: '#6E675C', shadow: 'none' };
+    const enS = pick(en);
+    const idS = pick(!en);
+    return {
+      links,
+      ctaLabel: labels.cta,
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      setEn: () => this.props.onLang && this.props.onLang('en'),
+      setId: () => this.props.onLang && this.props.onLang('id'),
+      enBg: enS.bg, enColor: enS.color, enShadow: enS.shadow,
+      idBg: idS.bg, idColor: idS.color, idShadow: idS.shadow,
+    };
+  }
+}
+</script>
+</body>
+</html>

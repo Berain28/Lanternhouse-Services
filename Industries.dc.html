@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Industries — Lanternhouse Services</title>
+<meta name="description" content="Sectors Lanternhouse Services serves in Indonesia: manufacturing, trade, construction, food and pharma, energy, health, technology, tourism and hospitality.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FAF8F4; overflow-x: hidden; }
+  a { color: #1C1A17; text-decoration: none; }
+  a:hover { color: #A66A1E; }
+  @keyframes lsFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+
+<div style="background: #FAF8F4; color: #1C1A17; font-family: 'Instrument Sans', sans-serif; min-height: 100vh;">
+  <dc-import name="Header" lang="{{ lang }}" active="industries" on-lang="{{ onLang }}" hint-size="100%,72px"></dc-import>
+
+  <section data-screen-label="Industries hero" style="max-width: 1200px; margin: 0 auto; padding: 100px 24px 72px; animation: lsFadeUp .9s ease both;">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #A66A1E; display: block; margin-bottom: 22px;">{{ label }}</span>
+    <h1 style="margin: 0 0 26px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(38px, 5.6vw, 72px); line-height: 1.05; letter-spacing: -0.02em; max-width: 820px; text-wrap: balance;">{{ title }}</h1>
+    <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #6E675C; max-width: 580px; text-wrap: pretty;">{{ sub }}</p>
+  </section>
+
+  <section data-screen-label="Industries grid" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 110px; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px;">
+    <sc-for list="{{ industries }}" as="ind" hint-placeholder-count="9">
+      <div style="border: 1px solid #E9E2D4; border-radius: 16px; background: #FFFDF9; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px; transition: border-color .25s, transform .25s;" style-hover="border-color: #A66A1E; transform: translateY(-3px);">
+        <span style="font-family: 'Newsreader', serif; font-style: italic; font-size: 15px; color: #A66A1E;">{{ ind.num }}</span>
+        <span style="font-size: 18px; font-weight: 600;">{{ ind.name }}</span>
+        <span style="font-size: 14.5px; line-height: 1.7; color: #6E675C;">{{ ind.desc }}</span>
+      </div>
+    </sc-for>
+  </section>
+
+  <section data-screen-label="Industries CTA" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 110px;">
+    <div style="background: #F3EFE6; border: 1px solid #E9E2D4; border-radius: 22px; padding: clamp(44px, 6vw, 72px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px;">
+      <h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(26px, 3.4vw, 42px); line-height: 1.12; max-width: 640px; text-wrap: balance;">{{ ctaTitle }}</h2>
+      <a href="Contact.dc.html" style="background: #1C1A17; color: #FAF8F4; padding: 16px 34px; border-radius: 10px; font-size: 15px; font-weight: 600; transition: background .2s;" style-hover="background: #A66A1E; color: #FAF8F4;">{{ cta }}</a>
+    </div>
+  </section>
+
+  <dc-import name="Footer" lang="{{ lang }}" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { lang: (typeof localStorage !== 'undefined' && localStorage.getItem('ls-lang')) || 'en' };
+  setLang = (lang) => { try { localStorage.setItem('ls-lang', lang); } catch (e) {} this.setState({ lang }); };
+
+  renderVals() {
+    const lang = this.state.lang;
+    const en = lang === 'en';
+    const data = en ? [
+      ['Manufacturing & Industry', 'Factory licenses, environmental approvals and industrial registrations, so production lines start on schedule.'],
+      ['Trade & Distribution', 'Import, export and distribution permits that keep goods moving through every checkpoint.'],
+      ['Construction & Real Estate', 'Construction service licenses and building approvals for developers and contractors.'],
+      ['Food, Beverage & Pharma', 'BPOM certification and Halal certificates, handled with the patience these authorities demand.'],
+      ['Energy & Resources', 'Permits for a sector where regulation runs deep and the cost of a mistake runs deeper.'],
+      ['Healthcare', 'Licenses for clinics, distributors and health services, aligned with Ministry of Health requirements.'],
+      ['Technology & Digital', 'ICT permits and registrations for companies building the digital economy.'],
+      ['Tourism & Hospitality', 'Tourism and hotel licenses for businesses in Bali, Jakarta and beyond.'],
+      ['Foreign Investment', 'PT PMA structures, LKPM reporting and everything a foreign investor needs to operate with confidence.'],
+    ] : [
+      ['Manufaktur & Industri', 'Izin pabrik, persetujuan lingkungan dan registrasi industri, agar lini produksi mulai tepat waktu.'],
+      ['Perdagangan & Distribusi', 'Izin impor, ekspor dan distribusi yang menjaga barang terus bergerak melewati setiap pos.'],
+      ['Konstruksi & Properti', 'Izin jasa konstruksi dan persetujuan bangunan untuk pengembang dan kontraktor.'],
+      ['Makanan, Minuman & Farmasi', 'Sertifikasi BPOM dan sertifikat Halal, ditangani dengan kesabaran yang memang dituntut otoritas ini.'],
+      ['Energi & Sumber Daya', 'Perizinan untuk sektor yang regulasinya dalam, dan harga kesalahannya lebih dalam lagi.'],
+      ['Kesehatan', 'Izin untuk klinik, distributor dan layanan kesehatan, selaras dengan ketentuan Kementerian Kesehatan.'],
+      ['Teknologi & Digital', 'Perizinan dan registrasi TIK untuk perusahaan yang membangun ekonomi digital.'],
+      ['Pariwisata & Perhotelan', 'Izin pariwisata dan perhotelan untuk bisnis di Bali, Jakarta dan sekitarnya.'],
+      ['Penanaman Modal Asing', 'Struktur PT PMA, pelaporan LKPM dan semua yang dibutuhkan investor asing untuk beroperasi dengan tenang.'],
+    ];
+    return {
+      lang,
+      onLang: this.setLang,
+      label: en ? 'Industries' : 'Industri',
+      title: en
+        ? 'Every sector has its own doors. We know which ones to open.'
+        : 'Setiap sektor punya pintunya sendiri. Kami tahu mana yang harus dibuka.',
+      sub: en
+        ? 'Regulation in Indonesia is written sector by sector, authority by authority. These are the industries where we work most often.'
+        : 'Regulasi di Indonesia ditulis sektor demi sektor, otoritas demi otoritas. Inilah industri tempat kami paling sering bekerja.',
+      industries: data.map(([name, desc], i) => ({ name, desc, num: '0' + (i + 1) })),
+      ctaTitle: en
+        ? 'Your industry is not on the list? Chances are we have handled it. Ask us.'
+        : 'Industri Anda tidak ada di daftar? Kemungkinan besar kami pernah menanganinya. Tanyakan saja.',
+      cta: en ? 'Book Now' : 'Jadwalkan Sekarang',
+    };
+  }
+}
+</script>
+</body>
+</html>
